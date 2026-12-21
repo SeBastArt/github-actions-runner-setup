@@ -23,7 +23,7 @@
 # ASan/UBSan; auf diesem Runner fehlte ein C++-Compiler ("c++: command not found",
 # HoneyPal PR #198), und sudo ist auch hier gesperrt. g++ zieht libasan/libubsan ueber
 # libgcc-*-dev mit. Ohne das Paket faellt HoneyPal auf zig zurueck, dann ohne Sanitizer.
-FROM ghcr.io/actions/actions-runner:latest@sha256:10b27a808cadac719f97ba54e0aad3f97de2809fae33a9d7c0e7173147952359
+FROM ghcr.io/actions/actions-runner:latest@sha256:c42d2486c3e48af611257202bf1616cceaa916d5b56d5a1c84a5a138d206e84f
 
 USER root
 RUN apt-get update \
