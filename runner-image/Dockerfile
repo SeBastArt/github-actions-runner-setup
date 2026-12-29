@@ -9,8 +9,9 @@
 #
 # Base-Digest = derselbe Pin wie zuvor direkt in values/{base,production}.yaml
 # (Tag-Mover-Schutz, s. Kommentar dort). Beim Upstream-Digest-Bump: hier
-# aktualisieren, Workflow build-runner-image.yaml dispatchen, neuen eigenen
-# Digest in values/ pinnen, deploy-runners.yml dispatchen.
+# aktualisieren (macht Renovate). build-runner-image.yaml baut nach dem Merge
+# selbst, Renovate oeffnet den PR mit dem neuen eigenen Digest in values/.
+# Danach deploy-runners.yml dispatchen.
 #
 # 2026-10-01: CI-Fallback. Die CI-Workflows aller Repos laufen jetzt ueber
 # select-runner und landen bei Minutenmangel hier. Im upstream-Image fehlen
