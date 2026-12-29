@@ -2,5 +2,15 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>wondering-developer/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Eigenes Runner-Image: eigener PR, sofort statt erst am Montag, ohne Automerge. Ein Merge allein aendert im Cluster nichts, deploy-runners.yml ist dispatch-only mit Freigabe. Der offene PR ist deshalb die Erinnerung zum Ausrollen. Hintergrund: Bis 2026-12-29 blieb das Image drei Monate alt, ARC setzte die Scale-Sets auf Outdated.",
+      "matchPackageNames": ["ghcr.io/sebastart/actions-runner"],
+      "groupName": "runner-image",
+      "schedule": ["at any time"],
+      "automerge": false,
+      "prBodyNotes": ["Nach dem Merge ausrollen: `gh workflow run deploy-runners.yml`, dann das Environment `production` freigeben."]
+    }
   ]
 }

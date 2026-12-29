@@ -6,15 +6,22 @@ name: Build Runner Image
 # anonymer Pull aus dem Cluster, keine zusaetzlichen Secrets noetig
 # (GITHUB_TOKEN mit packages:write reicht).
 #
-# Bewusst KEIN push-Trigger: das Image-Update ist ein manueller,
-# kontrollierter Schritt (danach Digest in values/ pinnen +
-# deploy-runners.yml dispatchen), gleiche Philosophie wie deploy-runners.yml.
+# 2026-12-29: push-Trigger auf runner-image/**. Vorher nur manuell: Renovate hob
+# das Basis-Image im Dockerfile woechentlich an, gebaut wurde von 10-03 bis 12-29
+# nie. Die Runner-Version im Cluster veraltete, ARC setzte beide Scale-Sets auf
+# "Outdated" und stoppte die Listener. Jetzt: Merge -> Build -> Renovate oeffnet
+# den PR mit dem neuen Digest in values/ (Regel in renovate.json) -> mergen und
+# deploy-runners.yml dispatchen. Der Rollout selbst bleibt bewusst manuell.
 
 concurrency:
   group: build-runner-image
   cancel-in-progress: false
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - 'runner-image/**'
   workflow_dispatch:
 
 permissions:
@@ -57,5 +64,5 @@ jobs:
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           echo "${IMAGE}:${TAG}@${DIGEST}" >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
-          echo "Digest in values/base.yaml + values/production.yaml pinnen, dann deploy-runners.yml dispatchen." >> "$GITHUB_STEP_SUMMARY"
+          echo "Renovate oeffnet den PR mit diesem Digest fuer values/. Danach deploy-runners.yml dispatchen." >> "$GITHUB_STEP_SUMMARY"
           echo "image=${IMAGE}:${TAG}@${DIGEST}" >> "$GITHUB_OUTPUT"
