@@ -154,7 +154,7 @@ beide scale-from-zero. Plan und Begründung: `cluster-baseline/runner.md`.
 | Label (`runs-on`) | Helm-Release | Values | Request | Limit | maxRunners | Wofür |
 |---|---|---|---|---|---|---|
 | `production-arm64-small` | `arm64-runners-small` | `production-small.yaml` | 50m / 256Mi | 1 CPU / 1Gi | 4 (Datei) | Steuer-Jobs: `prepare`, `sign`, `deploy`, Publish per curl |
-| `production-arm64` | `arm64-runners` | `production.yaml` | 250m / 1Gi | 4 CPU / 4Gi | 1 (Workflow-Input `runner_replicas`, Default) | Builds/Tests im Fallback von `select-runner` |
+| `production-arm64` | `arm64-runners` | `production.yaml` | 250m / 1Gi | 4 CPU / 4Gi | 2 (Workflow-Input `runner_replicas`, Default) | Builds/Tests im Fallback von `select-runner` |
 
 Trivy-Scans laufen auf keiner der beiden Klassen, sondern über `select-runner`
 auf GitHub-hosted Runnern.
