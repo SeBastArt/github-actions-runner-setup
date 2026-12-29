@@ -25,9 +25,14 @@ on:
         # Build, ebenfalls nodepool=worker) blieben am 11-23 06:02-12:24 UTC
         # Pending, zwei weatherstation-Push-Laeufe scheiterten. Zwei parallele
         # Builds brauchen 2 x (1Gi + 768Mi) = 3,6Gi, so viel ist dort nicht frei.
+        # 2026-12-29: Default 1 -> 2. Rueckstau nach dem Outdated-Ausfall; live
+        # gemessen: mit zwei laufenden Runnern 88 % Memory-Requests auf node-13,
+        # nichts Pending. Zwei BuildKit-Pods (2 x 768Mi) passen knapp dazu,
+        # notfalls weicht der worker-headroom-Balloon. Bleiben Runner- oder
+        # BuildKit-Pods Pending (z.B. nach kured): zurueck auf 1.
         description: 'maxRunners des grossen Sets production-arm64 (1Gi/Pod)'
         required: true
-        default: 1
+        default: 2
         type: number
   # Kein push-Trigger: ein Runner-Deploy soll bewusst gestartet werden,
   # nicht automatisch bei jedem Workflow-File-Edit. Reine manuelle Kontrolle
@@ -234,7 +239,7 @@ jobs:
             --values ./values/base.yaml \
             --values ./values/production.yaml \
             --set githubConfigUrl="${{ secrets.CONFIG_URL || 'https://github.com/wondering-developer' }}" \
-            --set-json maxRunners=${{ github.event.inputs.runner_replicas || 1 }} \
+            --set-json maxRunners=${{ github.event.inputs.runner_replicas || 2 }} \
             --wait \
             --timeout=10m \
             oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
