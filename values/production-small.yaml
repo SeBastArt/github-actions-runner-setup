@@ -35,7 +35,7 @@ template:
     # Image-Digest im Gleichschritt mit base.yaml und production.yaml bumpen.
     containers:
     - name: runner
-      image: ghcr.io/sebastart/actions-runner:latest@sha256:26a5b2b220cc93cf609d1d5d651218299e4f723aaf52b2d743521d758f4ee68a
+      image: ghcr.io/sebastart/actions-runner:latest@sha256:cf03802e2f1741c5932c509c47c4e41502888780b2aa40e8a5ad315141b7c4dc
       imagePullPolicy: IfNotPresent
       command: ["/home/runner/run.sh"]
       securityContext:
