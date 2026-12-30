@@ -52,7 +52,7 @@ template:
       # actions-runner + gettext-base/envsubst fuer cosign-installer v4).
       # Upstream-Base-Digest bleibt im Dockerfile gepinnt; dieses Image via
       # build-runner-image.yaml bauen und hier den neuen Digest pinnen.
-      image: ghcr.io/sebastart/actions-runner:latest@sha256:26a5b2b220cc93cf609d1d5d651218299e4f723aaf52b2d743521d758f4ee68a
+      image: ghcr.io/sebastart/actions-runner:latest@sha256:cf03802e2f1741c5932c509c47c4e41502888780b2aa40e8a5ad315141b7c4dc
       imagePullPolicy: IfNotPresent
       command: ["/home/runner/run.sh"]
       # AUDIT 2026-04-26 TOP-09 Phase 2: Container-Level-Hardening, Doppelung
